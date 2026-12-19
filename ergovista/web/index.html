@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ErgoVista</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+<header>
+  <h1>ErgoVista</h1>
+  <div class="botones">
+    <button class="principal" id="bPrincipal">Empezar</button>
+    <button id="bCalibrar">Ajustar postura</button>
+    <button id="bTerminar">Terminar</button>
+    <button id="bCalc">Calculadora</button>
+    <button id="bAnalisis">Analizar cara</button>
+    <button id="bPersonas">Personas</button>
+    <button id="bAjustes">Ajustes</button>
+  </div>
+</header>
+<main>
+  <section class="camara" id="camara">
+    <img id="video" alt="Imagen de tu cámara">
+    <div id="nombres"></div>
+    <div class="calc" id="calc" hidden>
+      <div class="teclado" id="teclado"></div>
+      <div class="pantalla"><small id="calcAntes"></small><output id="calcTexto"></output></div>
+      <i class="cursor" id="cursor"></i>
+    </div>
+    <div class="signo" id="signo" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="anillo" cx="50" cy="50" r="44"/></svg><span></span></div>
+    <div class="peligro" id="peligro" hidden><strong>¡Despierta!</strong><p>Abre los ojos para parar la alarma</p></div>
+    <div class="ayuda" id="ayuda" hidden><b>✋ Pidiendo ayuda…</b><progress max="1"></progress></div>
+    <div class="capa" id="capa" hidden><strong></strong><p></p><progress max="1"></progress></div>
+    <div class="estadoLapiz" id="estadoLapiz" hidden></div>
+    <div class="aviso" id="aviso" role="status"></div>
+  </section>
+  <section class="barraf">
+    <div id="calcOpciones" hidden>
+      <button id="bModoCalc"></button>
+      <div id="guiaCalc" class="signos"></div>
+      <p class="guia" id="guiaTexto"></p>
+    </div>
+    <div class="botones">
+      <button id="bFoto">Hacer foto</button>
+      <button id="bPizarra">Pizarra</button>
+    </div>
+    <div id="pizBotones" class="pizarra" hidden>
+      <div class="botones"><button data-modo="mano">Con los dedos</button><button data-modo="objeto">Con un objeto</button><button id="bLapiz"></button></div>
+      <div class="botones"><button class="punto" data-color="rosa" aria-label="Rosa"></button><button class="punto" data-color="rojo" aria-label="Rojo"></button><button class="punto" data-color="ambar" aria-label="Ámbar"></button><button class="punto" data-color="verde" aria-label="Verde"></button><button class="punto" data-color="agua" aria-label="Verde agua"></button><button class="punto" data-color="violeta" aria-label="Violeta"></button><button class="punto" data-color="blanco" aria-label="Blanco"></button><button class="punto" data-color="negro" aria-label="Negro"></button></div>
+      <div class="botones"><button data-grosor="fino">Fino</button><button data-grosor="medio">Medio</button><button data-grosor="grueso">Grueso</button><button id="bDeshacer">Deshacer</button><button id="bLimpiar">Borrar todo</button></div>
+      <p class="guia" id="guiaPizarra"></p>
+    </div>
+    <div id="filtros"><h2>Belleza</h2><div class="botones" id="fBelleza"></div>
+      <div class="fuerza" id="cajaFuerza" hidden><label>Intensidad <input type="range" id="fuerza" min="0" max="100" value="100"></label><button id="bAntes">Mantén pulsado: antes</button></div>
+      <h2>Divertidos</h2><div class="botones" id="fOtros"></div></div>
+  </section>
+
+  <section class="medidas">
+    <article id="mId" class="todo" hidden><h2>Identidad</h2><p class="valor"><b class="medio" id="idNombre"></b></p><small id="idEstado"></small><dl class="ficha" id="idDatos"></dl></article>
+    <article id="mDist">
+      <h2>Distancia</h2><p class="valor"><b id="dist">–</b> cm</p>
+      <div class="regla"><i class="zona"></i><i class="aguja" id="aguja"></i></div>
+      <div class="escala"><span>20</span><span>45</span><span>100</span></div>
+    </article>
+    <article id="mPost"><h2>Postura</h2><p class="valor"><b id="post">–</b></p></article>
+    <article id="mCara"><h2>Tu cara</h2><p class="valor"><b class="medio" id="cara">–</b></p><small id="sueno"></small></article>
+    <article id="mMano"><h2>En la mano</h2><p class="valor"><b class="medio" id="mano">–</b></p><small id="vista"></small></article>
+    <article id="mParp"><h2>Parpadeos por minuto</h2><p class="valor"><b id="parp">–</b></p><small id="parpNota"></small></article>
+    <article id="mLuz"><h2>Luz</h2><p class="valor"><b id="luz">–</b></p></article>
+  </section>
+
+  <section class="tiempos">
+    <div><h2>Sin descansar la vista</h2><b id="tVista"></b><div class="barra"><i id="bVista"></i></div></div>
+    <div><h2>Tiempo sentada</h2><b id="tSent"></b><div class="barra"><i id="bSent"></i></div></div>
+  </section>
+
+  <section class="hoy">
+    <h2>Hoy</h2>
+    <dl><div><dt>Nota</dt><dd id="hNota">–</dd></div><div><dt>Tiempo</dt><dd id="hMin">–</dd></div><div><dt>Tragos de agua</dt><dd id="hAgua">–</dd></div></dl>
+    <ul id="registro"></ul>
+    <p class="guia">✋ 2 segundos: pedir ayuda<br>👍 1 segundo: cambiar de filtro<br>✌️ 1 segundo: abrir o cerrar la calculadora<br>🤏 Juntar índice y pulgar: pulsar una tecla<br>☝️ En la pizarra: dibujar</p>
+  </section>
+</main>
+<dialog id="dlg">
+  <h2>Ajustes</h2>
+  <label>Distancia de tu cara a la pantalla al ajustar la postura (cm) <input type="number" id="cDist" min="40" max="120"></label>
+  <label><span>Avisos con voz</span> <input type="checkbox" id="cVoz"></label>
+  <label><span>Modo conductor<br><small>Alarma más rápida y solo avisos de seguridad</small></span> <input type="checkbox" id="cCond"></label>
+  <footer><button class="principal" id="bGuardar">Guardar</button></footer>
+</dialog>
+<dialog id="dlgP">
+  <h2>Personas</h2>
+  <p>ErgoVista pondrá el nombre solo a quien registres aquí. La cara se guarda como números en tu PC, sin fotos.</p>
+  <ul id="lista"></ul>
+  <form id="fPersona">
+    <label>Nombre <input type="text" id="pNombre" maxlength="30" required autocomplete="off"></label>
+    <label>Ocupación <input type="text" id="pOcup" maxlength="80" autocomplete="off" placeholder="Opcional"></label>
+    <label>Nota <input type="text" id="pNota" maxlength="80" autocomplete="off" placeholder="Opcional"></label>
+    <label><span>Esta persona está delante de la cámara y me da permiso</span> <input type="checkbox" id="pPermiso" required></label>
+    <footer><button type="button" id="pCerrar">Cerrar</button> <button class="principal">Registrar cara</button></footer>
+  </form>
+</dialog>
+<script src="/web/app.js"></script>
+</body></html>
